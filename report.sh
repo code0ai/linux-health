@@ -3,11 +3,15 @@
 set -euo pipefail
 
 echo "== Host =="
-# TODO: print the host name, the kernel version and the uptime
+hostname
+uname -r
+uptime -p
 
 echo "== Disk =="
-# TODO: print disk usage of all mounted file systems (human-readable)
+df -h
 
-# TODO: add the Memory section
+echo "== Memory =="
+free -h
 
-# TODO: add the Top processes section (5 processes using the most CPU)
+echo "== Top processes =="
+ps -eo pid,comm,%cpu --sort=%cpu | head -6
